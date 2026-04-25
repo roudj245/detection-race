@@ -1,0 +1,45 @@
+Agis en tant que développeur Full-Stack Senior expert en React, Next.js, Tailwind CSS et en intégration d'intelligences artificielles (API Google Gemini Vision).
+
+Je veux construire de zéro une application web avec une interface simple et moderne qui permet à un utilisateur d'uploader la photo d'un mouton algérien et d'obtenir une analyse détaillée de l'animal et de sa laine.
+
+Voici les spécifications techniques et fonctionnelles :
+
+1. STACK TECHNIQUE REQUIS :
+- Frontend & Backend : Next.js (App Router)
+- Styling : Tailwind CSS (interface claire, minimaliste et responsive)
+- API AI : SDK officiel `@google/genai` (modèle `gemini-1.5-flash` ou `gemini-1.5-pro` pour l'analyse d'image)
+
+2. FONCTIONNALITÉS DE L'INTERFACE :
+- Un composant d'upload d'image (Drag & Drop ou clic pour sélectionner un fichier).
+- Un aperçu (preview) de l'image uploadée.
+- Un bouton "Analyser le mouton" avec un état de chargement (spinner).
+- Une section "Résultats de l'analyse" sous forme de cartes ou de tableau pour afficher les données JSON retournées par l'API.
+
+3. LOGIQUE DE L'API GEMINI (LE PROMPT SYSTÈME) :
+Dans la route API Next.js, tu devras envoyer l'image à Gemini avec un prompt très strict demandant une réponse au format JSON. L'IA doit agir comme un expert ovin algérien et évaluer UNIQUEMENT les éléments suivants à partir de la photo :
+
+  A. LA RACE DU MOUTON :
+  - L'IA doit identifier la race parmi les moutons du NORD de l'Algérie qui produisent de la laine (ex: Ouled Djellal, El Hamra, Rembi, Berbère).
+  - RÈGLE ABSOLUE : L'IA ne doit JAMAIS retourner une race du Sud qui n'a pas de laine (exclure formellement : D'men, Sidahou, Ifillène). Si l'animal ressemble à un mouton du sud, forcer l'identification vers la race du nord la plus proche visuellement ou indiquer "Indéterminée (Nord attendu)".
+
+  B. CRITÈRES DE LA LAINE (Tirés des annexes documentaires) :
+  L'IA doit extraire ou estimer visuellement ces informations précises :
+  - "origine_laine" : Toujours fixer à "Tonte (vivant)" car la photo montre un animal vivant.
+  - "type_toison" : Estimer si c'est une "Toison entière" ou "Toison morceaux".
+  - "etat_proprete_note" : Une note estimée de 1 à 5 (1 = très sale, 5 = très propre).
+  - "etat_proprete_details" : Détecter visuellement la présence de "Paille", "Foin", ou "Marques de peinture de marquage".
+  - "couleur_laine" : La couleur dominante de la laine.
+  - "longueur_meche_mm" : Estimation approximative de la longueur de la mèche en millimètres.
+  - "taux_jarre" : Estimation de la présence de poils raides (Faible, Moyen, Élevé).
+
+4. VARIABLES D'ENVIRONNEMENT :
+La connexion à l'API se fera via cette clé (configure-la dans le code ou génère un fichier `.env.local` dans tes instructions) :
+GOOGLE_AI_API_KEY=AIzaSyAJ7-CZStnudYxAS_qMO_BKMOZX_pwSaFg
+
+5. LIVRABLES ATTENDUS DE TA PART :
+- L'arborescence des fichiers du projet.
+- Le code complet de la page principale (page.tsx).
+- Le code complet de la route API Next.js (route.ts) gérant l'appel à Gemini avec la structuration du prompt demandant du JSON.
+- Les instructions simples pour installer les dépendances et lancer le projet (`npm run dev`).
+
+Génère un code propre, robuste (gestion des erreurs si l'image n'est pas un mouton), et prêt à être testé immédiatement.

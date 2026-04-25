@@ -1,0 +1,25 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: light;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+body {
+  min-height: 100vh;
+  margin: 0;
+  background:
+    radial-gradient(circle at top left, rgba(86, 107, 63, 0.14), transparent 32rem),
+    linear-gradient(135deg, #fffaf0 0%, #f6efe4 48%, #eef2e5 100%);
+  color: #17211b;
+}
+
+button,
+input {
+  font: inherit;
+}
